@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Улыбнись! 😊</title>
+    <style>
+        body {
+            margin: 0;
+            background: #f0f9ff;
+            overflow: hidden;
+            font-family: Arial, sans-serif;
+        }
+        .message {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            background: rgba(255, 255, 255, 0.8);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+            z-index: 10;
+        }
+        h1 {
+            font-size: 3em;
+            color: #ff6b6b;
+            margin: 0;
+        }
+        .smiley {
+            position: absolute;
+            font-size: 30px;
+            animation: blink 3s infinite, float 10s infinite linear;
+            opacity: 0.5;
+        }
+        @keyframes blink {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 0.9; }
+        }
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0deg); }
+            100% { transform: translateY(-100vh) rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="message">
+        <h1>Привет!</h1>
+        <p>Как дела? 😊</p>
+    </div>
+
+    <script>
+        // Создаем 50 летающих смайликов
+        const smileys = ['😊', '😂', '🤩', '🥰', '😎', '🤗', '😍'];
+        for (let i = 0; i < 50; i++) {
+            const smiley = document.createElement('div');
+            smiley.className = 'smiley';
+            smiley.textContent = smileys[Math.floor(Math.random() * smileys.length)];
+            smiley.style.left = Math.random() * 100 + 'vw';
+            smiley.style.top = Math.random() * 100 + 'vh';
+            smiley.style.fontSize = (Math.random() * 30 + 20) + 'px';
+            smiley.style.animationDelay = Math.random() * 5 + 's';
+            document.body.appendChild(smiley);
+        }
+    </script>
+</body>
+</html>
